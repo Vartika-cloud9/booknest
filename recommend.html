@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recommendations | BookNest</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}:root{--green:#2C4A3E;--green-dark:#1a2e27;--green-mid:#3D6B5C;--green-light:#EFF6F3;--amber:#E8A838;--cream:#FAF8F4;--white:#fff;--dark:#1E2D27;--text:#1f2937;--muted:#6b7280;--border:#e5e7eb;--shadow:0 4px 24px rgba(0,0,0,.08);--shadow-lg:0 12px 40px rgba(0,0,0,.15);--r:14px;--r-sm:8px;--font-h:'Playfair Display',Georgia,serif;--font-b:'DM Sans',-apple-system,sans-serif}body{font-family:var(--font-b);background:var(--cream);color:var(--text);line-height:1.6;min-height:100vh}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}button{cursor:pointer;font-family:inherit;border:none}h1,h2,h3{font-family:var(--font-h);line-height:1.2}.container{max-width:1200px;margin:0 auto;padding:0 28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 24px;border-radius:var(--r-sm);font-weight:600;font-size:.92rem;transition:all .22s;cursor:pointer;border:2px solid transparent}.btn-green{background:var(--green);color:#fff;border-color:var(--green)}.btn-green:hover{background:var(--green-mid);transform:translateY(-1px)}.btn-amber{background:var(--amber);color:var(--green-dark);border-color:var(--amber);font-weight:700}.btn-amber:hover{background:#f5b740}.btn-white-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}.btn-white-outline:hover{background:rgba(255,255,255,.15)}.btn-lg{padding:14px 32px;font-size:1rem}
+.navbar{background:var(--green-dark);position:sticky;top:0;z-index:999}.nav-inner{max-width:1200px;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:68px}.logo{font-family:var(--font-h);font-size:1.55rem;font-weight:700;color:#fff;display:flex;align-items:center;gap:9px}.nav-links{display:flex;align-items:center;gap:6px}.nav-links a{color:rgba(255,255,255,.8);padding:8px 13px;border-radius:7px;font-size:.88rem;font-weight:500;transition:all .18s}.nav-links a:hover{color:#fff;background:rgba(255,255,255,.1)}
+.rec-hero{background:linear-gradient(135deg,var(--green-dark) 0%,#1a3829 100%);padding:64px 28px;text-align:center;color:#fff}
+.rec-hero h1{color:#fff;font-size:2.6rem;margin-bottom:12px}.rec-hero p{color:rgba(255,255,255,.7);font-size:1rem;max-width:480px;margin:0 auto}
+.page-sec{padding:52px 0 80px}
+.picker-card{background:#fff;border-radius:var(--r);padding:32px 36px;box-shadow:var(--shadow);margin-bottom:44px}
+.picker-card h2{color:var(--green);font-size:1.35rem;margin-bottom:8px}.picker-card p{color:var(--muted);margin-bottom:22px;font-size:.9rem}
+.checks{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.check-lbl{display:flex;align-items:center;gap:7px;background:#F3F4F6;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:.86rem;font-weight:500;transition:all .18s;user-select:none}.check-lbl:hover{background:var(--green-light);color:var(--green)}.check-lbl input{accent-color:var(--green)}
+.rec-subtitle{color:var(--muted);margin-bottom:28px;font-size:.92rem;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.badge{background:var(--green-light);color:var(--green);padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:700;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:26px}
+.card{background:var(--white);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);transition:all .28s;display:flex;flex-direction:column;animation:fadeUp .45s ease both}.card:hover{transform:translateY(-7px);box-shadow:var(--shadow-lg)}.card-cover{position:relative;aspect-ratio:2/3;overflow:hidden;background:linear-gradient(135deg,#2C4A3E,#1a2e27)}.card-cover img{width:100%;height:100%;object-fit:cover;transition:transform .35s}.card:hover .card-cover img{transform:scale(1.06)}.card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(28,50,40,.95) 0%,rgba(28,50,40,.3) 100%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:18px;opacity:0;transition:opacity .25s}.card:hover .card-overlay{opacity:1}.card-overlay span{color:#fff;font-weight:600;font-size:.85rem;border:1.5px solid rgba(255,255,255,.7);padding:7px 18px;border-radius:6px}.card-body{padding:15px;flex:1;display:flex;flex-direction:column;gap:6px}.card-title{font-family:var(--font-h);font-size:.95rem;font-weight:600;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}.card-author{font-size:.8rem;color:var(--muted)}.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto}.stars-val{font-size:.8rem;font-weight:700;color:var(--muted)}
+.footer{background:var(--dark);color:rgba(255,255,255,.75);padding:56px 28px 0;margin-top:72px}.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:52px;padding-bottom:52px}.footer-brand h3{color:#fff;font-family:var(--font-h);font-size:1.45rem;margin-bottom:12px}.footer-brand p{font-size:.88rem;color:rgba(255,255,255,.55);line-height:1.75}.f-col h4{color:#fff;font-size:.9rem;margin-bottom:16px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}.f-col a{display:block;color:rgba(255,255,255,.55);font-size:.88rem;margin-bottom:9px;transition:color .2s}.f-col a:hover{color:var(--amber)}.footer-bottom{border-top:1px solid rgba(255,255,255,.08);text-align:center;padding:20px;color:rgba(255,255,255,.35);font-size:.82rem;max-width:1200px;margin:0 auto}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:768px){.nav-links a:not(.btn-amber):not(.btn-white-outline){display:none}.footer-grid{grid-template-columns:1fr;gap:28px}.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.picker-card{padding:24px 20px}}
+@media(max-width:480px){.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">📚 BookNest</a>
+    <div class="nav-links">
+      <a href="books.html">Browse</a>
+      <a href="profile.html">My Library</a>
+      <a href="login.html" class="btn btn-white-outline" style="padding:7px 16px;font-size:.85rem">Login</a>
+      <a href="register.html" class="btn btn-amber" style="padding:7px 18px;font-size:.85rem">Sign Up Free</a>
+    </div>
+  </div>
+</nav>
+
+<div class="rec-hero">
+  <h1>📖 Books For You</h1>
+  <p>Select the genres you enjoy and we'll instantly recommend books you'll love</p>
+</div>
+
+<div class="page-sec">
+  <div class="container">
+    <div class="picker-card">
+      <h2>🎯 Pick Your Genres</h2>
+      <p>Select one or more genres to get personalised recommendations</p>
+      <div class="checks" id="genrePicker">
+        <label class="check-lbl"><input type="checkbox" value="Fiction"> 📖 Fiction</label>
+        <label class="check-lbl"><input type="checkbox" value="Non-Fiction"> 📰 Non-Fiction</label>
+        <label class="check-lbl"><input type="checkbox" value="Mystery"> 🔍 Mystery</label>
+        <label class="check-lbl"><input type="checkbox" value="Fantasy"> 🧙 Fantasy</label>
+        <label class="check-lbl"><input type="checkbox" value="Romance"> ❤️ Romance</label>
+        <label class="check-lbl"><input type="checkbox" value="Science Fiction"> 🚀 Sci-Fi</label>
+        <label class="check-lbl"><input type="checkbox" value="Biography"> 👤 Biography</label>
+        <label class="check-lbl"><input type="checkbox" value="History"> 🏛️ History</label>
+        <label class="check-lbl"><input type="checkbox" value="Thriller"> 😱 Thriller</label>
+        <label class="check-lbl"><input type="checkbox" value="Self Help"> 💪 Self Help</label>
+        <label class="check-lbl"><input type="checkbox" value="Historical Fiction"> 🕰️ Historical Fiction</label>
+      </div>
+      <button class="btn btn-green btn-lg" onclick="recommend()">Get My Recommendations →</button>
+    </div>
+
+    <div id="recSubtitle" class="rec-subtitle"></div>
+    <div class="grid" id="recGrid"></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand"><h3>📚 BookNest</h3><p>Your personal book discovery platform. Find stories that move you.</p></div>
+    <div class="f-col"><h4>Browse</h4><a href="books.html?genre=Fiction">Fiction</a><a href="books.html?genre=Fantasy">Fantasy</a><a href="books.html?genre=Mystery">Mystery</a></div>
+    <div class="f-col"><h4>Account</h4><a href="register.html">Sign Up Free</a><a href="login.html">Login</a><a href="profile.html">My Library</a></div>
+  </div>
+  <div class="footer-bottom">© 2024 BookNest — Book Recommendation System</div>
+</footer>
+
+<script src="books-data.js"></script>
+<script>
+// Pre-tick genres from logged-in user
+const user=JSON.parse(localStorage.getItem('bnUser')||'null');
+if(user&&user.genres&&user.genres.length){
+  user.genres.forEach(g=>{
+    const cb=[...document.querySelectorAll('#genrePicker input')].find(i=>i.value===g);
+    if(cb)cb.checked=true;
+  });
+}
+
+function recommend(){
+  const sel=[...document.querySelectorAll('#genrePicker input:checked')].map(c=>c.value);
+  let books;
+  const sub=document.getElementById('recSubtitle');
+  if(!sel.length){
+    books=[...BOOKS_DATA].sort((a,b)=>b.rating-a.rating).slice(0,12);
+    sub.innerHTML='Showing <strong>top rated books</strong> across all genres';
+  } else {
+    books=BOOKS_DATA.filter(b=>sel.includes(b.genre)).sort((a,b)=>b.rating-a.rating).slice(0,12);
+    sub.innerHTML='Books matching: '+sel.map(g=>`<span class="badge">${g}</span>`).join(' ');
+  }
+  document.getElementById('recGrid').innerHTML=books.map((b,i)=>`
+    <div class="card" style="animation-delay:${i*.06}s">
+      <a href="book-detail.html?id=${b.id}">
+        <div class="card-cover"><img src="${b.cover}" alt="${b.title}" onerror="this.src='https://placehold.co/185x275/2C4A3E/fff?text=📚'"><div class="card-overlay"><span>View Details</span></div></div>
+        <div class="card-body"><div class="card-title">${b.title}</div><div class="card-author">by ${b.author}</div><div class="card-foot"><span class="badge">${b.genre}</span><span class="stars-val">⭐ ${b.rating}</span></div></div>
+      </a>
+    </div>`).join('');
+}
+
+// Auto-run
+recommend();
+</script>
+</body>
+</html>

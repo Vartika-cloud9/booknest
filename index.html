@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookNest – Discover Your Next Favourite Book</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & ROOT ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --green:#2C4A3E;--green-dark:#1a2e27;--green-mid:#3D6B5C;--green-light:#EFF6F3;
+  --amber:#E8A838;--amber-light:#FEF3C7;
+  --cream:#FAF8F4;--white:#fff;--dark:#1E2D27;
+  --text:#1f2937;--muted:#6b7280;--light:#9ca3af;--border:#e5e7eb;
+  --shadow:0 4px 24px rgba(0,0,0,.08);--shadow-lg:0 12px 40px rgba(0,0,0,.15);
+  --r:14px;--r-sm:8px;
+  --font-h:'Playfair Display',Georgia,serif;
+  --font-b:'DM Sans',-apple-system,sans-serif;
+}
+body{font-family:var(--font-b);background:var(--cream);color:var(--text);line-height:1.6;min-height:100vh}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{cursor:pointer;font-family:inherit;border:none}
+h1,h2,h3,h4{font-family:var(--font-h);line-height:1.2}
+h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:700}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:600}
+h3{font-size:1.05rem;font-weight:600}
+.container{max-width:1200px;margin:0 auto;padding:0 28px}
+
+/* ===== BUTTONS ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 24px;border-radius:var(--r-sm);font-weight:600;font-size:.92rem;transition:all .22s;cursor:pointer}
+.btn-green{background:var(--green);color:#fff;border:2px solid var(--green)}
+.btn-green:hover{background:var(--green-mid);border-color:var(--green-mid);transform:translateY(-1px);box-shadow:0 4px 14px rgba(44,74,62,.3)}
+.btn-amber{background:var(--amber);color:var(--green-dark);border:2px solid var(--amber);font-weight:700}
+.btn-amber:hover{background:#f5b740;transform:translateY(-1px);box-shadow:0 4px 14px rgba(232,168,56,.35)}
+.btn-outline{background:transparent;color:var(--green);border:2px solid var(--green)}
+.btn-outline:hover{background:var(--green);color:#fff}
+.btn-white-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
+.btn-white-outline:hover{background:rgba(255,255,255,.15)}
+.btn-lg{padding:14px 32px;font-size:1rem}
+.btn-full{width:100%}
+
+/* ===== NAVBAR ===== */
+.navbar{background:var(--green-dark);position:sticky;top:0;z-index:999;border-bottom:1px solid rgba(255,255,255,.07)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--font-h);font-size:1.55rem;font-weight:700;color:#fff;display:flex;align-items:center;gap:9px;letter-spacing:-.3px}
+.logo-icon{font-size:1.6rem}
+.nav-links{display:flex;align-items:center;gap:6px}
+.nav-links a{color:rgba(255,255,255,.8);padding:8px 13px;border-radius:7px;font-size:.88rem;font-weight:500;transition:all .18s}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.1)}
+.nav-badge{background:rgba(232,168,56,.18);color:var(--amber)!important;border:1px solid rgba(232,168,56,.35)!important}
+
+/* ===== HERO ===== */
+.hero{background:linear-gradient(135deg,var(--green-dark) 0%,#0f1e18 55%,#1a3829 100%);min-height:580px;display:flex;align-items:center;padding:80px 28px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.hero::after{content:'';position:absolute;top:-30%;right:-15%;width:700px;height:700px;background:radial-gradient(circle,rgba(232,168,56,.12) 0%,transparent 65%);pointer-events:none}
+.hero-inner{max-width:1200px;margin:0 auto;width:100%;position:relative;z-index:1}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(232,168,56,.15);color:var(--amber);border:1px solid rgba(232,168,56,.3);padding:6px 16px;border-radius:30px;font-size:.82rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:24px}
+.hero h1{color:#fff;margin-bottom:20px;max-width:640px}
+.hero h1 em{color:var(--amber);font-style:normal}
+.hero-sub{color:rgba(255,255,255,.72);font-size:1.12rem;margin-bottom:40px;max-width:520px;line-height:1.75}
+.hero-search{display:flex;gap:10px;margin-bottom:30px;max-width:560px}
+.hero-search input{flex:1;padding:15px 22px;border-radius:var(--r-sm);border:none;font-size:.97rem;font-family:inherit;background:rgba(255,255,255,.96);color:var(--text);box-shadow:0 4px 20px rgba(0,0,0,.2)}
+.hero-search input:focus{outline:2px solid var(--amber)}
+.hero-pills{display:flex;flex-wrap:wrap;gap:9px}
+.pill{background:rgba(255,255,255,.1);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.2);padding:7px 16px;border-radius:30px;font-size:.82rem;font-weight:500;transition:all .2s}
+.pill:hover{background:var(--amber);color:var(--green-dark);border-color:var(--amber);font-weight:600}
+
+/* ===== SECTION ===== */
+.section{padding:72px 0}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:36px}
+.section-head h2{color:var(--green)}
+.see-all{color:var(--green);font-weight:600;font-size:.9rem;display:inline-flex;align-items:center;gap:5px;transition:color .2s}
+.see-all:hover{color:var(--amber)}
+.page-title{font-size:clamp(1.8rem,3vw,2.4rem);color:var(--green);margin-bottom:32px;font-family:var(--font-h)}
+
+/* ===== BOOK CARDS ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:26px}
+.grid-sm{grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:20px}
+.card{background:var(--white);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);transition:all .28s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-7px);box-shadow:var(--shadow-lg)}
+.card-cover{position:relative;aspect-ratio:2/3;overflow:hidden;background:linear-gradient(135deg,#2C4A3E,#1a2e27)}
+.card-cover img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.card:hover .card-cover img{transform:scale(1.06)}
+.card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(28,50,40,.95) 0%,rgba(28,50,40,.3) 100%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:18px;opacity:0;transition:opacity .25s}
+.card:hover .card-overlay{opacity:1}
+.card-overlay span{color:#fff;font-weight:600;font-size:.85rem;border:1.5px solid rgba(255,255,255,.7);padding:7px 18px;border-radius:6px;letter-spacing:.3px}
+.card-body{padding:15px;flex:1;display:flex;flex-direction:column;gap:6px}
+.card-title{font-family:var(--font-h);font-size:.95rem;font-weight:600;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}
+.card-author{font-size:.8rem;color:var(--muted)}
+.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.badge{background:var(--green-light);color:var(--green);padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:700;display:inline-block}
+.stars-val{font-size:.8rem;font-weight:700;color:var(--muted)}
+
+/* ===== GENRE SECTION ===== */
+.genres-wrap{background:#F0EDE7;padding:72px 0}
+.genre-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:14px;margin-top:36px}
+.genre-tile{background:var(--white);border-radius:var(--r);padding:26px 14px;text-align:center;box-shadow:var(--shadow);transition:all .22s;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer}
+.genre-tile:hover{transform:translateY(-5px);background:var(--green);color:#fff;box-shadow:var(--shadow-lg)}
+.genre-tile span:first-child{font-size:2.1rem}
+.genre-tile span:last-child{font-weight:600;font-size:.88rem;line-height:1.3}
+
+/* ===== CTA BAND ===== */
+.cta-band{background:linear-gradient(135deg,var(--green) 0%,var(--green-dark) 100%);padding:80px 28px;text-align:center}
+.cta-band h2{color:#fff;margin-bottom:14px}
+.cta-band p{color:rgba(255,255,255,.75);font-size:1.1rem;margin-bottom:32px;max-width:520px;margin-left:auto;margin-right:auto}
+
+/* ===== FILTER BAR ===== */
+.filter-bar{background:var(--white);padding:24px 28px;border-radius:var(--r);box-shadow:var(--shadow);margin-bottom:32px}
+.filter-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.inp{padding:11px 16px;border:2px solid var(--border);border-radius:var(--r-sm);font-size:.9rem;font-family:inherit;background:var(--cream);color:var(--text);transition:border-color .2s;outline:none}
+.inp:focus{border-color:var(--green)}
+.inp-grow{flex:1;min-width:200px}
+.count-line{color:var(--muted);margin-bottom:22px;font-size:.88rem}
+
+/* ===== BOOK DETAIL ===== */
+.detail-grid{display:grid;grid-template-columns:300px 1fr;gap:52px;margin-bottom:68px}
+.detail-img{width:100%;border-radius:var(--r);box-shadow:var(--shadow-lg)}
+.detail-actions{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.detail-info .badge{margin-bottom:14px}
+.detail-info h1{color:var(--green);margin-bottom:8px;font-size:clamp(1.6rem,3.5vw,2.4rem)}
+.detail-author{font-size:1.05rem;color:var(--muted);margin-bottom:26px}
+.stats-row{display:flex;gap:0;background:#F9F7F4;border-radius:var(--r);margin-bottom:30px;overflow:hidden;border:1px solid var(--border)}
+.stat-cell{flex:1;padding:18px 10px;text-align:center;border-right:1px solid var(--border)}
+.stat-cell:last-child{border-right:none}
+.stat-val{display:block;font-family:var(--font-h);font-size:1.3rem;font-weight:700;color:var(--green)}
+.stat-lbl{font-size:.75rem;color:var(--muted);margin-top:3px}
+.about-head{font-family:var(--font-h);font-size:1.1rem;color:var(--green);margin-bottom:10px}
+.about-text{color:var(--muted);line-height:1.85;margin-bottom:22px}
+.tags-row{display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:#F3F4F6;color:var(--muted);padding:5px 14px;border-radius:20px;font-size:.78rem}
+
+/* ===== REVIEWS ===== */
+.reviews-sec{border-top:2px solid var(--border);padding-top:52px;margin-bottom:52px}
+.reviews-sec h2{color:var(--green);margin-bottom:30px}
+.review-box{background:#F9F7F4;border:1px solid var(--border);padding:30px;border-radius:var(--r);margin-bottom:36px}
+.review-box h3{color:var(--green);margin-bottom:22px;font-size:1rem}
+.star-row{display:flex;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.star-row label:first-child{font-weight:600;font-size:.9rem;color:var(--text)}
+.stars-inp{display:flex;flex-direction:row-reverse;gap:3px}
+.stars-inp input{display:none}
+.stars-inp label{font-size:2rem;color:#D1D5DB;cursor:pointer;transition:color .12s;line-height:1}
+.stars-inp input:checked ~ label,.stars-inp label:hover,.stars-inp label:hover ~ label{color:var(--amber)}
+.review-textarea{width:100%;padding:13px 16px;border:2px solid var(--border);border-radius:var(--r-sm);font-family:inherit;font-size:.92rem;resize:vertical;background:#fff;margin-bottom:16px;transition:border-color .2s;outline:none}
+.review-textarea:focus{border-color:var(--green)}
+.review-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:22px 26px;margin-bottom:14px}
+.review-top{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.rev-name{font-weight:700;color:var(--green);font-size:.92rem}
+.rev-stars{display:flex;gap:2px}
+.rev-stars span{font-size:.95rem;color:#D1D5DB}
+.rev-stars span.on{color:var(--amber)}
+.rev-date{color:var(--light);font-size:.78rem;margin-left:auto}
+.rev-comment{color:var(--muted);line-height:1.7;font-size:.92rem}
+.no-review{color:var(--muted);font-style:italic}
+.login-cta{color:var(--muted)}
+.login-cta a{color:var(--green);font-weight:600}
+
+/* ===== AUTH PAGES ===== */
+.auth-wrap{min-height:calc(100vh - 68px);display:flex;align-items:center;justify-content:center;padding:48px 24px;background:linear-gradient(135deg,#f0ede7 0%,#eff6f3 100%)}
+.auth-card{background:#fff;border-radius:18px;padding:50px;width:100%;max-width:530px;box-shadow:var(--shadow-lg)}
+.auth-head{text-align:center;margin-bottom:38px}
+.auth-head h1{color:var(--green);font-size:2rem;margin-bottom:8px}
+.auth-head p{color:var(--muted)}
+.form-col{display:flex;flex-direction:column;gap:20px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-weight:600;font-size:.88rem;color:var(--text)}
+.field input{padding:13px 16px;border:2px solid var(--border);border-radius:var(--r-sm);font-size:.93rem;font-family:inherit;background:var(--cream);transition:border-color .2s;outline:none}
+.field input:focus{border-color:var(--green);background:#fff}
+.checks{display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
+.check-lbl{display:flex;align-items:center;gap:6px;background:#F3F4F6;padding:7px 13px;border-radius:7px;cursor:pointer;font-size:.85rem;font-weight:500;transition:background .18s}
+.check-lbl:hover{background:var(--green-light)}
+.check-lbl input{accent-color:var(--green)}
+.switch-txt{text-align:center;margin-top:22px;color:var(--muted);font-size:.88rem}
+.switch-txt a{color:var(--green);font-weight:600}
+.alert-err{background:#FEE2E2;color:#b91c1c;border:1px solid #fca5a5;padding:12px 16px;border-radius:var(--r-sm);font-size:.88rem;font-weight:500;margin-bottom:16px;display:none}
+.alert-ok{background:#D1FAE5;color:#065f46;border:1px solid #6ee7b7;padding:12px 16px;border-radius:var(--r-sm);font-size:.88rem;font-weight:500;margin-bottom:16px;display:none}
+
+/* ===== PROFILE ===== */
+.profile-hero{background:linear-gradient(135deg,var(--green) 0%,var(--green-dark) 100%);border-radius:var(--r);padding:38px 40px;display:flex;align-items:center;gap:28px;color:#fff;margin-bottom:30px}
+.p-avatar{width:80px;height:80px;background:rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.6rem;flex-shrink:0}
+.profile-hero h1{color:#fff;font-size:1.8rem;margin-bottom:4px}
+.profile-hero p{color:rgba(255,255,255,.7);font-size:.88rem;margin-bottom:8px}
+.p-genres{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.p-genres .badge{background:rgba(255,255,255,.2);color:#fff}
+.stat-cards{display:flex;gap:16px;margin-bottom:44px}
+.stat-card{flex:1;background:#fff;border-radius:var(--r);padding:26px;text-align:center;box-shadow:var(--shadow)}
+.stat-card .big{display:block;font-family:var(--font-h);font-size:2.8rem;font-weight:700;color:var(--green)}
+.stat-card .lbl{color:var(--muted);font-size:.88rem}
+.pf-section{margin-bottom:50px}
+.pf-section h2{color:var(--green);margin-bottom:26px;font-size:1.5rem}
+.pf-section .section-head{margin-bottom:26px}
+.empty-box{text-align:center;padding:48px;background:#fff;border-radius:var(--r);box-shadow:var(--shadow);color:var(--muted)}
+.empty-box p{margin-bottom:14px}
+.empty-box a{color:var(--green);font-weight:600}
+.btn-rm{width:100%;background:#FEE2E2;color:#dc2626;padding:7px;border-radius:7px;font-size:.78rem;font-weight:600;margin-top:9px;transition:background .2s;border:none;cursor:pointer}
+.btn-rm:hover{background:#fecaca}
+
+/* ===== RECOMMEND ===== */
+.rec-head{text-align:center;margin-bottom:44px}
+.rec-head h1{color:var(--green);margin-bottom:12px}
+.rec-head p{color:var(--muted);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;font-size:.95rem}
+.genre-picker{background:#fff;border-radius:var(--r);padding:28px;box-shadow:var(--shadow);margin-bottom:36px;text-align:center}
+.genre-picker p{font-weight:600;color:var(--green);margin-bottom:16px}
+.genre-picker .checks{justify-content:center}
+
+/* ===== FOOTER ===== */
+.footer{background:var(--dark);color:rgba(255,255,255,.75);padding:56px 28px 0;margin-top:72px}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:52px;padding-bottom:52px}
+.footer-brand h3{color:#fff;font-family:var(--font-h);font-size:1.45rem;margin-bottom:12px}
+.footer-brand p{font-size:.88rem;color:rgba(255,255,255,.55);line-height:1.75;max-width:280px}
+.f-col h4{color:#fff;font-size:.9rem;margin-bottom:16px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.f-col a{display:block;color:rgba(255,255,255,.55);font-size:.88rem;margin-bottom:9px;transition:color .2s}
+.f-col a:hover{color:var(--amber)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);text-align:center;padding:20px;color:rgba(255,255,255,.35);font-size:.82rem;max-width:1200px;margin:0 auto}
+
+/* ===== BACK LINK ===== */
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--green);font-weight:600;margin-bottom:34px;transition:color .2s;font-size:.9rem}
+.back:hover{color:var(--amber)}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.card{animation:fadeUp .45s ease both}
+.page-title,.hero h1{animation:fadeUp .5s ease both}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .detail-grid{grid-template-columns:1fr}
+  .detail-img-wrap{max-width:260px}
+}
+@media(max-width:768px){
+  .nav-links a:not(.btn-amber):not(.btn-white-outline){display:none}
+  .hero{padding:60px 24px 72px}
+  .hero-search{flex-direction:column}
+  .footer-grid{grid-template-columns:1fr;gap:28px}
+  .filter-row{flex-direction:column}
+  .inp-grow{width:100%}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+  .auth-card{padding:34px 24px}
+  .profile-hero{flex-direction:column;text-align:center}
+  .stat-cards{flex-direction:column}
+  .stats-row{flex-wrap:wrap}
+}
+@media(max-width:480px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .genre-grid{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-icon">📚</span> BookNest</a>
+    <div class="nav-links">
+      <a href="books.html">Browse</a>
+      <a href="recommend.html">For You</a>
+      <a href="profile.html">My Library</a>
+      <a href="login.html" class="btn btn-white-outline" style="padding:7px 16px;font-size:.85rem">Login</a>
+      <a href="register.html" class="btn btn-amber" style="padding:7px 18px;font-size:.85rem">Sign Up Free</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>         
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">✨ 150+ Curated Books</div>
+    <h1>Discover Your Next<br><em>Favourite Book</em></h1>
+    <p class="hero-sub">Tell us what you love and we'll match you with books you can't put down. Trusted by thousands of readers.</p>
+    <div class="hero-search">
+      <input type="text" id="heroQ" placeholder="Search by title or author..." onkeydown="if(event.key==='Enter')goSearch()">
+      <button class="btn btn-amber btn-lg" onclick="goSearch()">Search</button>
+    </div>
+    <div class="hero-pills">
+      <a href="books.html?genre=Fiction" class="pill">📖 Fiction</a>
+      <a href="books.html?genre=Fantasy" class="pill">🧙 Fantasy</a>
+      <a href="books.html?genre=Mystery" class="pill">🔍 Mystery</a>
+      <a href="books.html?genre=Romance" class="pill">❤️ Romance</a>
+      <a href="books.html?genre=Science+Fiction" class="pill">🚀 Sci-Fi</a>
+      <a href="books.html?genre=Biography" class="pill">👤 Biography</a>
+    </div>
+  </div>
+</section>
+
+<!-- TOP RATED -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>⭐ Top Rated Books</h2>
+      <a href="books.html" class="see-all">See all 150 books →</a>
+    </div>
+    <div class="grid" id="featGrid"></div>
+  </div>
+</section>
+
+<!-- GENRES -->
+<div class="genres-wrap">
+  <div class="container">
+    <div class="section-head">
+      <h2>Browse by Genre</h2>
+      <a href="books.html" class="see-all">All genres →</a>
+    </div>
+    <div class="genre-grid">
+      <a href="books.html?genre=Fiction" class="genre-tile"><span>📖</span><span>Fiction</span></a>
+      <a href="books.html?genre=Non-Fiction" class="genre-tile"><span>📰</span><span>Non-Fiction</span></a>
+      <a href="books.html?genre=Mystery" class="genre-tile"><span>🔍</span><span>Mystery</span></a>
+      <a href="books.html?genre=Fantasy" class="genre-tile"><span>🧙</span><span>Fantasy</span></a>
+      <a href="books.html?genre=Romance" class="genre-tile"><span>❤️</span><span>Romance</span></a>
+      <a href="books.html?genre=Science+Fiction" class="genre-tile"><span>🚀</span><span>Sci-Fi</span></a>
+      <a href="books.html?genre=Biography" class="genre-tile"><span>👤</span><span>Biography</span></a>
+      <a href="books.html?genre=History" class="genre-tile"><span>🏛️</span><span>History</span></a>
+      <a href="books.html?genre=Thriller" class="genre-tile"><span>😱</span><span>Thriller</span></a>
+      <a href="books.html?genre=Self+Help" class="genre-tile"><span>💪</span><span>Self Help</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-band">
+  <div class="container">
+    <h2>Get Personalised Recommendations</h2>
+    <p>Sign up and tell us your favourite genres — we'll curate a perfect reading list just for you.</p>
+    <a href="register.html" class="btn btn-amber btn-lg">Create Free Account →</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>📚 BookNest</h3>
+      <p>Your personal book discovery platform. Find stories that move you, challenge you, and stay with you forever.</p>
+    </div>
+    <div class="f-col">
+      <h4>Browse</h4>
+      <a href="books.html?genre=Fiction">Fiction</a>
+      <a href="books.html?genre=Fantasy">Fantasy</a>
+      <a href="books.html?genre=Mystery">Mystery</a>
+      <a href="books.html?genre=Science+Fiction">Sci-Fi</a>
+      <a href="books.html?genre=Romance">Romance</a>
+    </div>
+    <div class="f-col">
+      <h4>Account</h4>
+      <a href="register.html">Sign Up Free</a>
+      <a href="login.html">Login</a>
+      <a href="profile.html">My Library</a>
+      <a href="recommend.html">Recommendations</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 BookNest — Book Recommendation System | HTML · CSS · JavaScript</div>
+</footer>
+
+<script src="books-data.js"></script>
+<script>
+function goSearch(){
+  const q=document.getElementById('heroQ').value.trim();
+  window.location.href='books.html'+(q?'?search='+encodeURIComponent(q):'');
+}
+const grid=document.getElementById('featGrid');
+[...BOOKS_DATA].sort((a,b)=>b.rating-a.rating).slice(0,8).forEach((b,i)=>{
+  grid.innerHTML+=`<div class="card" style="animation-delay:${i*.07}s">
+    <a href="book-detail.html?id=${b.id}">
+      <div class="card-cover">
+        <img src="${b.cover}" alt="${b.title}" onerror="this.src='https://placehold.co/185x275/2C4A3E/fff?text=📚'">
+        <div class="card-overlay"><span>View Details</span></div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">${b.title}</div>
+        <div class="card-author">by ${b.author}</div>
+        <div class="card-foot"><span class="badge">${b.genre}</span><span class="stars-val">⭐ ${b.rating}</span></div>
+      </div>
+    </a>
+  </div>`;
+});
+</script>
+</body>
+</html>
